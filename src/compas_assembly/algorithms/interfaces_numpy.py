@@ -19,6 +19,7 @@ def assembly_interfaces_numpy(
     nmax: int = 10,
     tmax: float = 1e-6,
     amin: float = 1e-1,
+    nnbrs_dims: int = 3,
 ):
     """Identify the interfaces between the blocks of an assembly.
 
@@ -32,6 +33,8 @@ def assembly_interfaces_numpy(
         Maximum deviation from the perfectly flat interface plane.
     amin : float, optional
         Minimum area of a "face-face" interface.
+    nnbrs_dims : int, optional
+        The number of dimensions in which to look for neighbours.
 
     Returns
     -------
@@ -50,7 +53,7 @@ def assembly_interfaces_numpy(
     nmax = min(nmax, len(blocks))
 
     block_cloud = [block.centroid() for block in blocks]
-    block_nnbrs = find_nearest_neighbours(block_cloud, nmax)
+    block_nnbrs = find_nearest_neighbours(block_cloud, nmax, dims=nnbrs_dims)
 
     assembly.graph.edge = {node: {} for node in assembly.graph.nodes()}
 
@@ -67,7 +70,7 @@ def assembly_interfaces_numpy(
                 # a block has no interfaces with itself
                 continue
 
-            if assembly.graph.has_edge(n, node):
+            if assembly.graph.has_edge((n, node), directed=False):
                 # the interfaces between these two blocks have already been identified
                 continue
 
