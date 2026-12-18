@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+* Added `nnbrs_dims` to `compas_assembly.algorithms.assembly_interfaces_numpy`, as in `assembly_interfaces`.
+* Added tests for finding interfaces.
+
 ### Changed
+
+* Fixed `compas_assembly.algorithms.assembly_interfaces_numpy` failing on compas 2, which takes an edge as one tuple in `Graph.has_edge`.
 
 ### Removed
 
